@@ -287,8 +287,8 @@ p code, li code, td code { font-size: .88em; padding: .1em .35em; background: va
           <li>There are two corner radii: <code>--r-md</code> (10px) for buttons, nav items and tiles, and <code>--r-sm</code> (6px) for small controls and the sticker.</li>
           <li>Only two things get a border: logo tiles and screenshots, because both need a plain edge against the page. Don't put content in cards.</li>
           <li>Tinted areas (skill map plots and panels) use a topic tint with no border and no shadow. Use at most one panel per section.</li>
-          <li>Only the sticker, the Experience menu (which floats over the page) and the homepage garden have shadows. Use hairlines and space to group things, not shadows.</li>
-          <li>Don't use gradient fills on anything except the faint <code>.section-alt</code> background and the shading inside scene illustrations.</li>
+          <li>Only the sticker and the Experience menu (which floats over the page) have shadows. Use hairlines and space to group things, not shadows.</li>
+          <li>Don't use gradient fills on anything except the faint <code>.section-alt</code> background.</li>
         </ul>
       </section>
 
@@ -758,10 +758,10 @@ p code, li code, td code { font-size: .88em; padding: .1em .35em; background: va
       <!-- ============ Illustration ============ -->
       <section class="sg-part" id="illustration" aria-labelledby="illustration-h">
         <h2 id="illustration-h">Illustration</h2>
-        <p>All illustrations are inline SVG drawn in the garden language, with no outlines and round line caps. The colours come from the palette above. There are two levels of finish:</p>
+        <p>All illustrations are inline SVG drawn in the garden language, with round line caps. The colours come from the palette above. There are two levels of finish:</p>
         <ul class="sg-rules">
-          <li><b>Icons</b> (the small pictures below, skill map plots, sprouts in lists) are flat: one colour per shape, no gradients or texture.</li>
-          <li><b>Scene illustrations</b> (the homepage garden) are richer: soft light from the top left, made with gradients that stay inside one colour family; a fine grain on soil; slightly hand-drawn edges; and faint soft shadows. Keep it subtle: no glows, no shine on anything but water and the can, and no gradient that crosses colour families.</li>
+          <li><b>Icons</b> (the small pictures below, skill map plots, sprouts in lists) are flat: one colour per shape, no outlines, gradients or texture.</li>
+          <li><b>Scene illustrations</b> (the homepage garden) are ink doodles: flat colour fills inside a near-black (#1a1d17) hand-drawn outline, about 2.2px in the SVG's own units, with thinner lines for veins and small details. No gradients, grain, blur or shadows. Shine is a short white stroke, used only on water and the can.</li>
         </ul>
         <div class="sg-illos">
           <figure>
@@ -783,9 +783,9 @@ p code, li code, td code { font-size: .88em; padding: .1em .35em; background: va
         </div>
         <ul class="sg-rules">
           <li>Soil and seeds mean documentation, water means training, and plants mean results. Don't use these images for anything else.</li>
-          <li>The homepage garden is one scene, not a chart: a cross-section of a garden bed whose soil layers are drawn as lines of writing, a watering can, and the plant they feed. It uses the scene finish described above. Hovering or focusing the soil makes the writing legible, grows the roots and sprouts the seeds; the can tips and pours. Either one lengthens the "Reliable growth" underline.</li>
+          <li>The homepage garden is one scene, not a chart: a cross-section of a garden bed whose soil layers are drawn as lines of writing, a watering can, and the plant they feed. It uses the ink-doodle finish described above. Hovering or focusing the soil makes the writing legible, grows the roots and sprouts the seeds; the can tips and pours. Either one lengthens the "Reliable growth" underline.</li>
           <li>Use angular or furrowed shapes for soil. A single rounded brown mound reads as something else.</li>
-          <li>Leaves use the shared <code>#leaf</code> path in three greens (in the garden scene, as green-to-green gradients with a pale midrib). Vary their rotation and scale, never their shape.</li>
+          <li>In the garden, every leaf is drawn on its own: a pointed oval with a slightly fuller upper half, a tip that curls upwards and an inked centre vein. Leaves alternate between dark green (#3c831e) and pale green (#c4eb9e), and join the stem on a short ink stalk.</li>
           <li>Something clickable inside an illustration gets a hand-drawn underline under its label, a pointer cursor, a hover response and a visible focus outline.</li>
           <li>Don't use photos, stock illustrations, emoji or icon sets to decorate. Use a small inline SVG icon only where it helps someone understand or act, like the download arrow.</li>
           <li>Company and brand logos are always the official files, never redrawn.</li>
