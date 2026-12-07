@@ -581,6 +581,32 @@ p code, li code, td code { font-size: .88em; padding: .1em .35em; background: va
         </div>
 
         <div class="sg-component">
+          <h3>Table</h3>
+          <p>For content with real rows and columns, like a marking key. Hairlines separate the rows and nothing is boxed. Use a <code>caption</code> as the title, or <code>aria-labelledby</code> when a heading beside the table already names it. Keep it to three columns so it fits on a phone.</p>
+          <div class="sg-demo sg-block">
+            <table class="table">
+              <caption>Where the Irish comes from</caption>
+              <thead>
+                <tr><th scope="col">Source</th><th scope="col">Example from the courses</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">B1 exam syllabus (TEG)</th><td lang="ga">Casaimid le chéile uair sa tseachtain.</td></tr>
+              </tbody>
+            </table>
+          </div><!--/demo-->
+          <pre class="sg-code"><code>&lt;table class=&quot;table&quot;&gt;
+  &lt;caption&gt;Where the Irish comes from&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Source&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Example from the courses&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;B1 exam syllabus (TEG)&lt;/th&gt;&lt;td lang=&quot;ga&quot;&gt;Casaimid le chéile uair sa tseachtain.&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+</code></pre>
+        </div>
+
+        <div class="sg-component">
           <h3>Panel and sprout list</h3>
           <p>A tinted aside for a short list or a pointer elsewhere. The sprout list replaces bullets wherever a list is a set of things rather than steps or achievements.</p>
           <div class="sg-demo sg-block">

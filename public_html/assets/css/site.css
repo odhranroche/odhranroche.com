@@ -644,6 +644,28 @@ main:has(> .hero:only-child) .hero .wrap { padding-block: clamp(2rem, 5vw, 4.5re
 .for-learners { color: var(--ink-soft); }
 .for-learners b { font-family: var(--f-display); font-weight: 500; color: var(--ink); }
 
+/* Project article page (irish-courses.html): one .part per section, with a .section-head and then .step rows or a full-width image */
+.part { display: grid; gap: var(--s-6); padding-block: var(--s-7); border-top: 1px solid var(--rule); scroll-margin-top: 4rem; }
+.part > *, .part-body > * { min-width: 0; }
+.part-body { display: grid; gap: var(--s-5); align-content: start; min-width: 0; }
+.part > .did, .part .step > .did { margin-top: 0; }
+.part .step { padding-block: 0; border-top: 0; }
+.part .step + .step { padding-top: var(--s-6); border-top: 1px solid var(--rule); }
+/* Facts: label and value pairs inside a panel */
+.facts { display: grid; gap: var(--s-3); margin: 0; }
+.facts dt { font-family: var(--f-display); font-size: var(--t-sm); font-weight: 500; color: var(--ink-soft); }
+.facts dd { margin: 0; }
+
+/* Table: hairlines between rows, no boxes. The caption sits above, like a small heading. */
+.table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); line-height: 1.5; }
+.table caption { padding-bottom: var(--s-2); text-align: left; font-family: var(--f-display); font-size: var(--t-md); font-weight: 500; }
+.table th, .table td { padding: var(--s-3) var(--s-4) var(--s-3) 0; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--rule); }
+.table th:last-child, .table td:last-child { padding-right: 0; }
+.table th { font-family: var(--f-display); font-weight: 500; }
+.table thead th { color: var(--ink-soft); }
+.table:not(:has(caption)) thead th { padding-top: 0; }
+.table s { color: var(--ink-soft); }
+
 /* Image viewer (a native dialog) */
 .viewer { width: min(96vw, 1400px); max-height: 94vh; padding: 0; border: 0; background: transparent; color: var(--white); overflow: visible; }
 .viewer::backdrop { background: rgba(20, 31, 43, .95); backdrop-filter: blur(4px); }
@@ -802,6 +824,9 @@ main:has(> .hero:only-child) .hero .wrap { padding-block: clamp(2rem, 5vw, 4.5re
   .copy-email.contact-email { font-size: 1.3rem; padding: var(--s-3) var(--s-4); }
   .plot-training ul { grid-template-columns: minmax(0, 1fr); }
   .frames, .shots-2 { gap: var(--s-2); }
+  /* wide diagrams keep readable text on a phone: swipe sideways inside the frame */
+  .shot-wide a { overflow-x: auto; }
+  .shot-wide img { width: 46rem; max-width: none; }
   .slideshow-controls .btn { padding: 0 var(--s-4); }
   /* a two-row header shouldn't follow you down a phone screen; it still sits above the page so the menu isn't covered */
   .site-header { position: relative; top: auto; }

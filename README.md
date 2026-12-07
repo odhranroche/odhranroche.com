@@ -14,6 +14,7 @@ public_html/
 ├── index.html            Home
 ├── skills.html           Skills and work samples
 ├── projects.html         Projects
+├── irish-courses.html    Irish B1 grammar courses (linked from Projects)
 ├── cv.html               CV
 ├── qualifications.html   Qualifications
 ├── references.html       References
