@@ -1,57 +1,5 @@
 /* odhranroche.com — site behaviour. Each block checks that its elements exist, so this one file is safe on every page. */
 (function () {
-  // Garden illustration (homepage): hover or focus a circle, or its highlighted word in the lead
-  // paragraph, to highlight that circle. The note text comes from the circle's data-note attribute.
-  var fig = document.getElementById('garden');
-  if (fig) {
-    var note = document.getElementById('garden-note');
-    var nodes = fig.querySelectorAll('.node[data-key]');
-    var marks = document.querySelectorAll('[data-topic]');
-    var set = function (key) {
-      if (key) { fig.setAttribute('data-active', key); } else { fig.removeAttribute('data-active'); }
-      marks.forEach(function (m) { m.classList.toggle('is-on', m.getAttribute('data-topic') === key); });
-      if (!note) { return; }
-      note.textContent = '';
-      var node = key && fig.querySelector('.node[data-key="' + key + '"]');
-      if (node) {
-        var title = document.createElement('b');
-        title.textContent = node.getAttribute('data-note-title') + ':';
-        note.append(title, ' ' + node.getAttribute('data-note'));
-      }
-    };
-    var bind = function (el, key) {
-      el.addEventListener('mouseenter', function () { set(key); });
-      el.addEventListener('mouseleave', function () { set(null); });
-      el.addEventListener('focus', function () { set(key); });
-      el.addEventListener('blur', function () { set(null); });
-    };
-    nodes.forEach(function (n) { bind(n, n.getAttribute('data-key')); });
-    marks.forEach(function (m) { bind(m, m.getAttribute('data-topic')); });
-  }
-
-  // Ladybug (homepage): click her and she flies away. With reduced motion she simply goes.
-  var bug = document.getElementById('ladybug');
-  if (bug) {
-    bug.addEventListener('click', function () {
-      if (bug.classList.contains('is-flying')) { return; }
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { bug.style.display = 'none'; return; }
-      bug.addEventListener('animationend', function (e) {
-        if (e.target === bug) { bug.style.display = 'none'; }
-      });
-      bug.classList.add('is-flying');
-    });
-  }
-
-  // Logos and brand icons: show the fallback until the image file exists.
-  document.querySelectorAll('.logo-tile img, .icon-btn img, .social-link img').forEach(function (img) {
-    var fail = function () {
-      var box = img.parentNode;
-      box.classList.add(box.classList.contains('logo-tile') ? 'no-logo' : 'no-icon');
-    };
-    if (img.complete && img.naturalWidth === 0) { fail(); }
-    img.addEventListener('error', fail);
-  });
-
   // Copy email: copies on click and announces "Copied"; if copying isn't allowed, selects the address instead.
   document.querySelectorAll('.copy-email').forEach(function (btn) {
     var addr = btn.getAttribute('data-email');
