@@ -1,0 +1,11 @@
+odhranroche.com
+
+Put the pictures for this project in this folder.
+
+- Name the thumbnail "thumbnail" (960 x 600 is ideal).
+- Name the slides "1", "2", "3" and so on, in the order they should appear (1920 x 1080 is ideal).
+- PNG, JPG and WebP are all fine. Use as many slides as you like.
+
+Captions on the page now. Change them here if you want different wording:
+
+1. My personal website, where you can find information about my professional experience, skills, and current projects.

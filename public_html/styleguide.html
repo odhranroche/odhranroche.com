@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#23292b">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=6">
 <style>
 /* Style-guide-only styles. Everything prefixed sg- so none of it leaks into the site. */
 .sg-layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--s-7); align-items: start; padding-bottom: var(--s-8); }
@@ -656,8 +656,13 @@ p code, li code, td code { font-size: .88em; padding: .1em .35em; background: va
         </div>
 
         <div class="sg-component">
+          <h3>Project tile and slideshow</h3>
+          <p>Used on the Projects page. Projects sit in groups (<code>.project-group</code>), and each group has one wire colour. A <code>.tile</code> has a thumbnail, a name, a slide count and one short sentence, and clicking anywhere on it opens the <code>.deck</code> dialog inside it. Add <code>.tile-visit</code> only when there's a live site to visit. Thumbnails are 16:10. A <code>.deck-slide</code> holds one <code>figure</code>, or two if the pictures belong together, and each picture has its own caption under it. On a phone held sideways, the caption is on the left. <code>--fill</code> is the screenshot's own background colour. Two pictures on one slide also need a <code>--shape</code>, which is the width of the picture's space divided by its height. To add a slide, copy a <code>.deck-slide</code>: <code>site.js</code> works out the count, the buttons and the connectors. Copy the full markup from <code>projects.html</code>.</p>
+        </div>
+
+        <div class="sg-component">
           <h3>Project row</h3>
-          <p>Used on the Projects page. The name and status are on the left, and the story is on the right. Live projects get the status line with a lit connector. Ended projects get a plain muted line.</p>
+          <p>Used on the old Projects page (<code>projects-old.html</code>), which is kept for reference. The name and status are on the left, and the story is on the right. Live projects get the status line with a lit connector. Ended projects get a plain muted line.</p>
           <div class="sg-demo sg-block">
             <article class="project" style="border:0; padding:0">
               <div>
@@ -758,7 +763,7 @@ p code, li code, td code { font-size: .88em; padding: .1em .35em; background: va
         <ul class="sg-rules">
           <li>Motion responds to something the visitor did, like a hover, focus or tap. Nothing animates when the page loads.</li>
           <li>Don't reveal content as you scroll or use parallax. Everything is visible when the page loads.</li>
-          <li>Nothing moves more than about 8px or rotates more than about 15°.</li>
+          <li>Nothing moves more than about 8px or rotates more than about 15°. The one exception is a project's slideshow, which grows out of its thumbnail to show where it came from.</li>
           <li>With reduced motion turned on, all animation stops. The site already handles this.</li>
         </ul>
       </section>
@@ -849,7 +854,7 @@ p code, li code, td code { font-size: .88em; padding: .1em .35em; background: va
           <li>Write the page head: one h1 and a one- or two-sentence lede.</li>
           <li>Add sections. Each one is a <code>.section</code> with a <code>.wrap</code> and a <code>.section-head</code>. Alternate with <code>.section-alt</code> if the page is long.</li>
           <li>Choose the one bold element for the page. Keep everything else quiet.</li>
-          <li>Changed <code>site.css</code>, <code>site.js</code> or an existing image? Raise the number after its name on every page (<code>site.css?v=2</code> to <code>site.css?v=3</code>). Browsers keep these files for a day or more, and the new number makes them fetch the new version.</li>
+          <li>Changed <code>site.css</code>, <code>site.js</code> or an existing image? Raise the number after its name on every page (<code>site.css?v=6</code> to <code>site.css?v=7</code>). Browsers keep these files for a day or more, and the new number makes them fetch the new version.</li>
           <li>Run through the accessibility list above, check the page at 400px wide and in print preview, then upload.</li>
         </ol>
         <pre class="sg-code" style="border-radius: var(--r-md); margin-top:0">&lt;!doctype html&gt;
@@ -868,7 +873,7 @@ p code, li code, td code { font-size: .88em; padding: .1em .35em; background: va
 &lt;meta property=&quot;og:url&quot; content=&quot;https://odhranroche.com/page-name.html&quot;&gt;
 &lt;meta property=&quot;og:image&quot; content=&quot;https://odhranroche.com/assets/og-image.png?v=2&quot;&gt;
 &lt;link rel=&quot;icon&quot; href=&quot;assets/favicon.svg?v=2&quot; type=&quot;image/svg+xml&quot;&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/css/site.css?v=2&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/css/site.css?v=6&quot;&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;a class=&quot;skip-link&quot; href=&quot;#main&quot;&gt;Skip to content&lt;/a&gt;
@@ -896,7 +901,7 @@ p code, li code, td code { font-size: .88em; padding: .1em .35em; background: va
 
 &lt;!-- footer: copied from page-template.html --&gt;
 
-&lt;script src=&quot;assets/js/site.js?v=2&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;assets/js/site.js?v=4&quot;&gt;&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</pre>
       </section>
@@ -914,6 +919,6 @@ p code, li code, td code { font-size: .88em; padding: .1em .35em; background: va
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/site.js?v=4"></script>
 </body>
 </html>

@@ -1,0 +1,15 @@
+FindARescue.ie
+
+Put the pictures for this project in this folder.
+
+- Name the thumbnail "thumbnail" (960 x 600 is ideal).
+- Name the slides "1", "2", "3" and so on, in the order they should appear (1920 x 1080 is ideal).
+- PNG, JPG and WebP are all fine. Use as many slides as you like.
+
+Captions on the page now. Change them here if you want different wording:
+
+1. FindARescue.ie allows users to find local animal rescues, shelters and dog pounds. Users can search for rescues by name, by location, or by type of animal.
+2. There are more than 180 organisations listed. Each organisation is shown with a brief description, their main location, the main types of animals they work with, and links to their website and social media if applicable. A green tick beside an organisation indicates that the organisation is registered with the charities regulator.
+3. It’s available in English and Irish.
+4. The map is a very useful visual way to see which rescues are near you. Organisations that work with domestic animals are in green and wildlife organisations are in brown.
+5. The full list of organisations is available to download as a JSON file.

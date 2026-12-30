@@ -1,0 +1,16 @@
+Irish Word Bag
+
+Put the pictures for this project in this folder.
+
+- Name the thumbnail "thumbnail" (960 x 600 is ideal).
+- Name the slides "1", "2", "3" and so on, in the order they should appear (1920 x 1080 is ideal).
+- PNG, JPG and WebP are all fine. Use as many slides as you like.
+
+Captions on the page now. Change them here if you want different wording:
+
+1. Irish Word Bag (also called Glantóir Focal, Word Cleaner) is a tool to reduce an Irish text down to its core set of words. It removes duplicates, word variants, and non-Irish words.
+2-1. Proper nouns are removed, but if a mistake is made, the word can be re-added to the list.
+2-2. Settings enable fine-grained control over how words are treated.
+3. When word variants are found, you can choose to keep one, both, or neither. The application detects the type of word and grammatical structures.
+4. The resulting word list can be edited manually before downloading the list.
+5. Users can review word merging decisions made by the tool and reverse them if needed.

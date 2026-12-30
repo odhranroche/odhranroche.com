@@ -116,6 +116,123 @@
     go(0);
   });
 
+  // Project slideshows: each tile on the Projects page opens the dialog inside it. The slides are in the page.
+  // The Previous and Next buttons, the connectors and the slide count are worked out here from the number of slides.
+  document.querySelectorAll('.tile').forEach(function (tile) {
+    var deck = tile.querySelector('.deck');
+    var openBtn = tile.querySelector('.tile-open');
+    if (!deck || !openBtn || typeof deck.showModal !== 'function') { return; }
+    var track = deck.querySelector('.deck-track');
+    var slides = Array.prototype.slice.call(deck.querySelectorAll('.deck-slide'));
+    var total = slides.length;
+    var current = 0;
+    var timer;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    var label = tile.querySelector('.tile-count span');
+    if (label) { label.textContent = total + (total === 1 ? ' slide' : ' slides'); }
+
+    var chevron = function (d) {
+      return '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    };
+    var nav = document.createElement('div');
+    nav.className = 'deck-nav';
+    nav.hidden = total < 2;
+    nav.innerHTML = '<button class="btn btn-quiet" type="button" aria-label="Previous slide">' + chevron('M10 3.5 5.5 8l4.5 4.5') + '<span>Previous</span></button>' +
+      '<div class="deck-dots"></div>' +
+      '<button class="btn btn-quiet" type="button" aria-label="Next slide"><span>Next</span>' + chevron('M6 3.5 10.5 8 6 12.5') + '</button>' +
+      '<span class="visually-hidden" aria-live="polite"></span>';
+    var said = nav.lastElementChild;
+    var dots = slides.map(function (s, i) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'deck-dot';
+      dot.setAttribute('aria-label', 'Slide ' + (i + 1) + ' of ' + total);
+      dot.innerHTML = '<i></i>';
+      dot.addEventListener('click', function () { go(i); });
+      nav.children[1].appendChild(dot);
+      return dot;
+    });
+    track.after(nav);
+
+    var mark = function (i) {
+      current = i;
+      dots.forEach(function (dot, n) { dot.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+    };
+    // While the first slide is growing, the track is open so that the picture isn't cut off. This puts it back.
+    var grow = null;
+    var settle = function () {
+      grow = null;
+      track.style.overflow = '';
+      slides.forEach(function (s) { s.style.visibility = ''; s.style.overflow = ''; });
+    };
+    // A slide that is too tall for the window scrolls, so it has to be reachable with the keyboard.
+    var fit = function () {
+      slides.forEach(function (s) {
+        if (deck.open && s.scrollHeight > s.clientHeight + 1) { s.tabIndex = 0; } else { s.removeAttribute('tabindex'); }
+      });
+    };
+    window.addEventListener('resize', fit);
+    var left = function (i) { return slides[i].offsetLeft - slides[0].offsetLeft; };
+    // It loops at either end, like the other slideshows.
+    var go = function (i) {
+      if (grow) { grow.finish(); settle(); }
+      mark((i + total) % total);
+      said.textContent = 'Slide ' + (current + 1) + ' of ' + total;
+      slides[current].scrollTop = 0;
+      track.scrollTo({ left: left(current), behavior: calm.matches ? 'auto' : 'smooth' });
+    };
+    nav.firstElementChild.addEventListener('click', function () { go(current - 1); });
+    nav.children[2].addEventListener('click', function () { go(current + 1); });
+    deck.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { slides[current].scrollBy({ top: e.key === 'ArrowUp' ? -60 : 60 }); e.preventDefault(); return; }
+      if (total < 2) { return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+    });
+    // After a swipe, light the connector of the slide it stopped on.
+    track.addEventListener('scroll', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (!deck.open || grow || total < 2) { return; }
+        var i = Math.round(track.scrollLeft / left(1));
+        if (i !== current && slides[i]) { mark(i); }
+      }, 120);
+    }, { passive: true });
+
+    openBtn.addEventListener('click', function () {
+      var from = tile.querySelector('.tile-thumb').getBoundingClientRect();
+      deck.querySelectorAll('.deck-slide img').forEach(function (img) { img.loading = 'eager'; });
+      deck.showModal();
+      said.textContent = '';
+      mark(0);
+      track.scrollLeft = 0;
+      deck.scrollTop = 0;
+      slides.forEach(function (s) { s.scrollTop = 0; });
+      fit();
+      // The first slide grows out of the thumbnail.
+      var pic = slides[0] && slides[0].querySelector('img');
+      if (!pic || calm.matches || !pic.animate) { return; }
+      var to = pic.getBoundingClientRect();
+      track.style.overflow = 'visible';
+      slides[0].style.overflow = 'visible';
+      slides.slice(1).forEach(function (s) { s.style.visibility = 'hidden'; });
+      deck.animate([{ backgroundColor: 'rgba(15, 18, 19, 0)' }, { backgroundColor: 'rgb(15, 18, 19)' }], { duration: 260, easing: 'ease-out' });
+      grow = pic.animate([
+        { transformOrigin: '0 0', transform: 'translate(' + (from.left - to.left) + 'px, ' + (from.top - to.top) + 'px) scale(' + from.width / to.width + ', ' + from.height / to.height + ')' },
+        { transformOrigin: '0 0', transform: 'none' }
+      ], { duration: 340, easing: 'cubic-bezier(.2, .75, .2, 1)' });
+      // The words fade in once the page behind has mostly gone, so the two are never read over each other.
+      [deck.querySelector('.deck-head'), slides[0].querySelector('figcaption'), nav].forEach(function (el) {
+        if (el) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, delay: 160, fill: 'backwards' }); }
+      });
+      grow.onfinish = grow.oncancel = settle;
+    });
+    deck.querySelector('.deck-close').addEventListener('click', function () { deck.close(); });
+    deck.addEventListener('click', function (e) { if (e.target === deck) { deck.close(); } });
+    deck.addEventListener('close', function () { settle(); openBtn.focus({ preventScroll: true }); });
+  });
+
   // Experience menu: the button opens and closes it (CSS also opens it on mouse hover).
   // It closes on Escape, on a click outside it, and when keyboard focus leaves it.
   document.querySelectorAll('.nav-group').forEach(function (group) {

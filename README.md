@@ -14,6 +14,7 @@ public_html/
 ├── index.html            Home
 ├── skills.html           Skills and work samples
 ├── projects.html         Projects
+├── projects-old.html     Previous Projects page, kept for reference (not linked)
 ├── irish-courses.html    Irish Learning Dashboard (linked from Projects)
 ├── cv.html               CV
 ├── qualifications.html   Qualifications

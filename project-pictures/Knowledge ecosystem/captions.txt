@@ -1,0 +1,20 @@
+Knowledge ecosystem
+
+Put the pictures for this project in this folder.
+
+- Name the thumbnail "thumbnail" (960 x 600 is ideal).
+- Name the slides "1", "2", "3" and so on, in the order they should appear (1920 x 1080 is ideal).
+- PNG, JPG and WebP are all fine. Use as many slides as you like.
+
+Captions on the page now. Change them here if you want different wording:
+
+1. A framework I’ve built over years of working with companies.
+2. Without shared knowledge, everyone waits for one senior colleague.
+3. With it, every step of work has something to draw on.
+4. Documentation grows through five levels.
+5. Level 1: document the most common tasks first.
+6. Level 2: turn general documentation into step-by-step guides.
+7. Level 3: build learning paths for each role or function.
+8. Level 4: use a skill matrix to link learning to careers.
+9. Level 5: keep the learning going when teams get busy.
+10. Every level has a next step.

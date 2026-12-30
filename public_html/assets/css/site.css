@@ -657,7 +657,90 @@ h3 { font-size: var(--t-lg); font-weight: 500; letter-spacing: -0.01em; }
 .section-first { padding-top: var(--s-6); }
 .print-only { display: none; }
 
-/* Projects: one row per project, name on the left, story on the right */
+/* Projects: one group per type of project. The group's name is on the left, with its wire ending beside the first
+   thumbnail, and there is a tile for each project on the right. Clicking anywhere on a tile opens its slideshow. */
+.project-groups { display: grid; gap: var(--s-8); padding-top: var(--s-4); }
+.project-group { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+.project-group > h2 { font-size: clamp(1.35rem, 1.1rem + .8vw, 1.6rem); }
+.project-group > .wired::after { width: calc(100vw + 100% + 1.25rem); }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); }
+.tile { position: relative; display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; scroll-margin-top: 5rem; }
+.tile-thumb { flex: none; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--rule); border-radius: var(--r-md); transition: border-color var(--d-fast); }
+.tile-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tile-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--s-1) var(--s-4); min-width: 0; }
+.tile-text p { grid-column: 1 / -1; line-height: 1.5; color: var(--ink-soft); text-wrap: pretty; }
+/* the title is the button, stretched over the whole tile */
+.tile-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; transition: color var(--d-fast); }
+.tile-open::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); }
+.tile-open:focus-visible { outline: none; }
+.tile-open:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 6px; }
+.tile-count { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--f-display); font-size: var(--t-sm); color: var(--ink-soft); white-space: nowrap; transition: color var(--d-fast); }
+.tile-count svg { width: .9em; height: .9em; flex: none; }
+/* a link to the project itself, above the stretched button */
+.tile-visit { position: relative; z-index: 1; justify-self: start; margin-top: var(--s-2); }
+.tile:hover:not(:has(.tile-visit:hover)) .tile-thumb { border-color: var(--green); }
+.tile:hover:not(:has(.tile-visit:hover)) .tile-open { color: var(--green); }
+.tile:hover:not(:has(.tile-visit:hover)) .tile-count { color: var(--ink); }
+
+/* Project slideshow: a full-window dialog inside each tile. The slides sit side by side in a track that can be swiped.
+   site.js adds the Previous and Next buttons and a wire with one connector per slide, in the group's colour. */
+.deck { width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: var(--s-5) var(--gutter); overflow-x: hidden; overflow-y: auto; border: 0; background: #0f1213; color: var(--ink); }
+.deck[open] { display: flex; }
+.deck::backdrop { background: none; }
+html:has(.deck[open]) { overflow: hidden; }
+/* as wide as it can be while the title, a 16:9 picture, four lines of caption and the buttons still fit in the window */
+.deck-panel { width: min(100%, 90rem, max(34rem, calc((100vh - 19rem) * 16 / 9))); width: min(100%, 90rem, max(34rem, calc((100dvh - 19rem) * 16 / 9))); max-height: 100%; margin: auto; display: flex; flex-direction: column; gap: var(--s-4); }
+.deck-head { position: relative; flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-5); min-height: var(--tap); padding-right: 7rem; }
+.deck-head h3 { font-size: clamp(1.35rem, 1.1rem + .8vw, 1.6rem); font-weight: 600; letter-spacing: -0.02em; }
+.deck-head .text-link { display: inline-flex; align-items: center; min-height: var(--tap); }
+.deck-close { position: absolute; top: 0; right: 0; }
+.deck-track { flex: 0 1 auto; min-height: 0; display: flex; gap: var(--s-5); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.deck-track::-webkit-scrollbar { display: none; }
+/* a slide holds one picture and its caption, or two that belong together. If it's too tall for the window, the slide scrolls. */
+.deck-slide { flex: 0 0 100%; display: grid; align-content: start; gap: var(--s-6); min-width: 0; padding-inline: 1px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; scroll-snap-align: start; scroll-snap-stop: always; }
+.deck-slide:focus-visible { outline-offset: -3px; }
+.deck-slide figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); margin: 0; }
+.deck-slide img { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: contain; background: var(--fill, var(--paper)); border: 1px solid var(--rule); border-radius: var(--r-md); }
+.deck-slide figcaption { max-width: 80ch; line-height: 1.55; text-wrap: pretty; }
+/* wide windows, and phones held sideways: every picture gets the same 16:9 space, so the captions don't move around */
+@media (min-width: 861px), (min-width: 601px) and (max-height: 30rem) {
+  .deck-slide { gap: var(--s-5); }
+  .deck-slide img { max-height: none; aspect-ratio: var(--shape, 1.778); object-fit: scale-down; }
+}
+.deck-nav { flex: none; display: flex; align-items: center; gap: var(--s-5); }
+.deck-dots { flex: 1; display: flex; justify-content: center; min-width: 0; }
+.deck-dot { position: relative; flex: 0 1 3.5rem; display: flex; align-items: center; justify-content: center; min-width: 0; height: var(--tap); padding: 0; border: 0; background: none; cursor: pointer; }
+.deck-dot::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1.5px); height: 3px; background: var(--c); }
+.deck-dot:first-child::before { left: 50%; }
+.deck-dot:last-child::before { right: 50%; }
+.deck-dot i { position: relative; width: 13px; height: 13px; border: 2.6px solid var(--c); border-radius: 50%; background: #0f1213; transition: transform var(--d-fast), background-color var(--d-fast); }
+.deck-dot:hover i { transform: scale(1.25); }
+.deck-dot[aria-current="true"] i { background: var(--c); transform: scale(1.5); }
+.deck-nav[hidden] { display: none; }
+/* a phone held sideways is too short for a caption under the picture, so it goes to the left, and the spacing is tighter */
+@media (max-height: 30rem) and (min-width: 601px) {
+  .deck { padding-block: var(--s-2); }
+  .deck-panel { width: min(100%, max(20rem, calc((100vh - 7.75rem) * 16 / 9 + 15.5rem))); width: min(100%, max(20rem, calc((100dvh - 7.75rem) * 16 / 9 + 15.5rem))); gap: var(--s-2); }
+  .deck-slide { align-content: safe center; gap: var(--s-4); }
+  .deck-slide figure { grid-template-columns: 14rem minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+  .deck-slide figcaption { order: -1; font-size: var(--t-sm); line-height: 1.45; }
+  .deck-head h3 { font-size: 1.125rem; }
+  .deck-nav .btn { width: var(--tap); padding: 0; }
+  .deck-nav .btn span { display: none; }
+}
+/* without JavaScript the slides show under each tile, and can be scrolled sideways */
+@media (scripting: none) {
+  .deck { display: block; width: auto; height: auto; padding: 0; position: static; background: none; }
+  .deck-panel { width: 100%; }
+  .deck-slide figure { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .deck-slide img { aspect-ratio: auto; }
+  .deck-slide figcaption { order: 0; }
+  .deck-head h3, .deck-close, .tile-count { display: none; }
+  .tile-open { cursor: auto; }
+  .tile-open::after { display: none; }
+}
+
+/* Old Projects page (projects-old.html): one row per project, name on the left, story on the right */
 .project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--s-4) var(--s-7); padding-block: var(--s-7); border-top: 1px solid var(--rule); scroll-margin-top: 4rem; }
 .project h2 { font-size: clamp(1.35rem, 1.1rem + .8vw, 1.6rem); }
 .project h2 a { color: inherit; text-decoration: none; }
@@ -735,6 +818,8 @@ h3 { font-size: var(--t-lg); font-weight: 500; letter-spacing: -0.01em; }
 /* ---------- 7. Responsive ---------- */
 @media (max-width: 860px) {
   .project { grid-template-columns: minmax(0, 1fr); }
+  .project-group { grid-template-columns: minmax(0, 1fr); }
+  .project-group > .wired::after { width: calc(100vw + 12.5rem); }
   .case-intro, .step { grid-template-columns: minmax(0, 1fr); }
   .skill-map { grid-template-columns: minmax(0, 1fr); }
   .skill-media { float: none; width: auto; margin: var(--s-4) 0 var(--s-5); }
@@ -755,6 +840,24 @@ h3 { font-size: var(--t-lg); font-weight: 500; letter-spacing: -0.01em; }
   .shot-wide a { overflow-x: auto; }
   .shot-wide img { width: 46rem; max-width: none; }
   .slideshow-controls .btn { padding: 0 var(--s-4); }
+  /* projects: a small square thumbnail beside the text, and slides that fill the width of the screen */
+  .project-groups { gap: var(--s-7); padding-top: 0; }
+  .tiles { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .tile { flex-direction: row; gap: var(--s-4); }
+  .tile-thumb { align-self: flex-start; width: 8.5rem; aspect-ratio: 1; }
+  .tile-text { flex: 1; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .tile-count { order: 1; }
+  .tile-visit { order: 2; margin-top: var(--s-1); max-width: 100%; padding: 0 var(--s-4); text-align: center; }
+  .deck { padding: var(--s-4) 0; }
+  .deck-panel { width: 100%; }
+  .deck-head { margin-inline: var(--gutter); }
+  .deck-track { gap: 0; }
+  .deck-slide { padding-inline: 0; }
+  .deck-slide img { border-inline: 0; border-radius: 0; }
+  .deck-slide figcaption { padding-inline: var(--gutter); }
+  .deck-nav { gap: var(--s-2); padding-inline: var(--gutter); }
+  .deck-nav .btn { width: var(--tap); padding: 0; }
+  .deck-nav .btn span { display: none; }
   /* the header stays at the top of the page on phones, so it doesn't use up screen space while you read */
   .site-header { position: relative; top: auto; }
   .header-actions, .site-footer .copyright { display: none; }
@@ -765,6 +868,9 @@ h3 { font-size: var(--t-lg); font-weight: 500; letter-spacing: -0.01em; }
   .nav { gap: 0; margin-left: calc(-1 * var(--s-2)); }
   .nav a, .nav-trigger { padding-inline: var(--s-2); }
   .nav a[aria-current="page"]::after, .nav-group:has([aria-current="page"]) .nav-trigger::after { left: var(--s-2); right: var(--s-2); }
+}
+@media (max-width: 389px) {
+  .tile-thumb { width: 6.5rem; }
 }
 
 /* Touch screens: give small text links and the copy-email button a full-size tap area without changing how they look */
@@ -789,7 +895,8 @@ h3 { font-size: var(--t-lg); font-weight: 500; letter-spacing: -0.01em; }
   }
   .page-head h1::before, .wired::after, .wires { display: none !important; }
   .page-head { padding-top: 0 !important; }
-  .site-header, .site-footer, .skip-link, .link-row, .viewer { display: none !important; }
+  .site-header, .site-footer, .skip-link, .link-row, .viewer, .deck { display: none !important; }
+  .tile-open, .tile-count { transition: none; }
   .print-only { display: block; }
   body { background: #fff; font-size: 11pt; }
   .page-head { padding-block: 0 1rem; }

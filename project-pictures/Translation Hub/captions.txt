@@ -1,0 +1,14 @@
+Translation Hub
+
+Put the pictures for this project in this folder.
+
+- Name the thumbnail "thumbnail" (960 x 600 is ideal).
+- Name the slides "1", "2", "3" and so on, in the order they should appear (1920 x 1080 is ideal).
+- PNG, JPG and WebP are all fine. Use as many slides as you like.
+
+Captions on the page now. Change them here if you want different wording:
+
+1. The Translation Hub enables humans to quickly revise AI-generated translations. Translators can collaborate on a project, approving or editing suggested translations for a website.
+2-1. Initial translations are suggested by an LLM. These can be accepted as they are, or a human translator can reject them and add their own translation.
+2-2. Translators can collaborate via comments, and can accept or reject each other’s translations.
+3. Translators can leave a note with their translation to explain why they translated something a certain way. The translated file can be exported at any time, so the translation can be done gradually over time.

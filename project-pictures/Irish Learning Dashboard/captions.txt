@@ -1,0 +1,16 @@
+Irish Learning Dashboard
+
+Put the pictures for this project in this folder.
+
+- Name the thumbnail "thumbnail" (960 x 600 is ideal).
+- Name the slides "1", "2", "3" and so on, in the order they should appear (1920 x 1080 is ideal).
+- PNG, JPG and WebP are all fine. Use as many slides as you like.
+
+Captions on the page now. Change them here if you want different wording:
+
+1. The Irish Learning Dashboard is an interface based around a set of 13+ interactive Irish grammar and vocabulary courses. The dashboard displays available courses and tracks progress for each course. The wizard graphic adds some character, and some course information is displayed by clicking various elements.
+2-1. Each lesson teaches one rule, with model sentences that show it in use.
+2-2. An AI tutor provides questions and feedback on the answers. Content is tightly based on official B1-level content and the official grammar standard.
+3. Each course is tracked with progress and confidence scores. The dashboard provides a grammar rule summary for each course, and stores any mnemonics the user creates and any mistakes made during lessons. Courses can be repeated either in full or as a shortened course. Courses can be set to a spaced repetition cycle for learners to come back to a course after a certain period.
+4. The study plan timeline allows students to see and organise their study. Courses are listed and given an approximate completion time.
+5. The milestones tab lists language achievements, as a way to motivate learners and view progress. Future goals can also be added to the timeline.

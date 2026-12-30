@@ -1,0 +1,12 @@
+Subtitle Word Tracker
+
+Put the pictures for this project in this folder.
+
+- Name the thumbnail "thumbnail" (960 x 600 is ideal).
+- Name the slides "1", "2", "3" and so on, in the order they should appear (1920 x 1080 is ideal).
+- PNG, JPG and WebP are all fine. Use as many slides as you like.
+
+Captions on the page now. Change them here if you want different wording:
+
+1. The Subtitle Word Tracker allows language learners to place subtitles beside a video and note down unknown words or phrases.
+2. Unknown words are saved to a list. For word variants, the tool suggests saving the base word. This list can be exported into a flashcard or other spaced repetition program.
